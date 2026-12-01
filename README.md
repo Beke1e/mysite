@@ -1,75 +1,66 @@
+# Personal Portfolio Website
 
-# Personal Portfolio Website - mysite
+A personal portfolio website built with Flask. It presents professional experience, education, skills, projects, research publications, events, and contact links.
 
-This is my personal portfolio website built using **Flask**.  
-It showcases my professional background, skills, projects, and ways to get in touch.
-
-Live demo: [https://be1e.pythonanywhere.com/home](https://be1e.pythonanywhere.com/home)
-
----
+**Live site:** [be1e.pythonanywhere.com](https://be1e.pythonanywhere.com/)
 
 ## Features
 
-- **Dashboard** – Overview of my profile and quick access
-- **Work History** – Summary of my professional experience
-- **Academic Path** – Educational background and achievements
-- **Trainings** – Certifications and courses completed
-- **Capabilities** – Skills and technical competencies
-- **My Projects** – Collection of projects I have worked on
-- **Papers** – Research papers and publications
-- **Get in Touch** – Contact information and social media links
+- Portfolio pages for work history, academic background, trainings, capabilities, projects, and research papers
+- Events and activities page
+- Contact details, social profiles, and CV download
+- Password-protected admin area for managing portfolio entries, events, social links, and the published CV
+- SQLite database and file uploads stored in the Flask `instance` directory by default
 
----
+## Technology
 
-## Tech Stack
+- Python 3
+- Flask
+- SQLite
+- HTML and CSS
+- Waitress for local production-style serving
 
-- Python 3.x
-- Flask web framework
-- HTML/CSS for front-end
-- Deployed on PythonAnywhere
+## Run locally
 
----
+Create and activate a virtual environment:
 
-## How to Run Locally
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
 
-1. Clone the repository  
-   ```bash
-   git clone https://github.com/Beke1e/mysite.git
-   cd mysite
-````
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
-2. Create and activate a virtual environment
+Install dependencies and run the development server:
 
-   ```bash
-   python -m venv venv
-   source venv/Scripts/activate   # Windows
-   # or
-   source venv/bin/activate       # Linux/macOS
-   ```
+```bash
+pip install -r requirements.txt
+python app.py
+```
 
-3. Install dependencies
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000).
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+For production-style local hosting, configure the admin credentials and a persistent secret key, then start Waitress:
 
-4. Run the Flask app
+```powershell
+$env:ADMIN_USERNAME = "your-admin-name"
+$env:ADMIN_PASSWORD = "use-a-long-unique-password"
+$env:SECRET_KEY = (python -c "import secrets; print(secrets.token_hex(32))")
+python -m waitress --listen=127.0.0.1:8080 app:app
+```
 
-   ```bash
-   flask run
-   ```
+The admin area is at `/admin/login`. Configure `ADMIN_USERNAME` and either `ADMIN_PASSWORD` or `ADMIN_PASSWORD_HASH` to enable sign-in. Set a stable, random `SECRET_KEY` for deployments; set `SESSION_COOKIE_SECURE=1` when using HTTPS.
 
-5. Open your browser and go to `http://localhost:5000`
-
----
+Optional `PORTFOLIO_DATABASE` and `PORTFOLIO_UPLOAD_FOLDER` environment variables can point to persistent storage locations. Back up the database and uploads together. For PythonAnywhere deployment details, see [README_deploy_local.txt](README_deploy_local.txt).
 
 ## License
 
 This project is licensed under the MIT License.
 
----
-
 ## Contact
 
-Email: [bekemuler3@gmail.com](mailto:bekemuler3@gmail.com)
-Website: [https://be1e.pythonanywhere.com/home](https://be1e.pythonanywhere.com/home)
+- Email: [bekemuler3@gmail.com](mailto:bekemuler3@gmail.com)
+- Website: [be1e.pythonanywhere.com](https://be1e.pythonanywhere.com/)
