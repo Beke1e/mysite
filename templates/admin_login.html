@@ -1,0 +1,17 @@
+{% extends "common.html" %}
+
+{% block title %}Administrator sign in - Bekele Mulat Enyew{% endblock %}
+
+{% block content %}
+  <section class="admin-panel narrow-panel">
+    <h2><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Administrator sign in</h2>
+    <form method="post" class="admin-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" name="password" autocomplete="current-password" required>
+      <button type="submit"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Sign in</button>
+    </form>
+  </section>
+{% endblock %}

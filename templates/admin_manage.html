@@ -1,0 +1,117 @@
+{% extends "common.html" %}
+
+{% block title %}Manage {{ label }} - Bekele Mulat Enyew{% endblock %}
+
+{% block content %}
+  <p><a href="{{ url_for('admin_dashboard') }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Admin dashboard</a></p>
+  <section class="admin-panel">
+    <h2><i class="{{ portfolio_sections[section][1] }}" aria-hidden="true"></i> {{ 'Edit' if edit_entry else 'Add' }} {{ label }}</h2>
+    <p class="admin-form-help">
+      {% if section == 'events' %}
+        Add the event title and date. Description, venue, event type, link, and poster are optional.
+      {% else %}
+        Add the main title. Fill in only the details relevant to this {{ label|lower }} entry.
+      {% endif %}
+    </p>
+    <form method="post" enctype="multipart/form-data" class="admin-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="{{ 'update' if edit_entry else 'create' }}">
+      {% if edit_entry %}<input type="hidden" name="id" value="{{ edit_entry.id }}">{% endif %}
+      <div class="admin-field-grid">
+        {% for field, field_label, field_type, placeholder, required in form_fields %}
+          <div class="admin-field {{ 'admin-field-wide' if field_type in ['textarea', 'file'] else '' }}">
+            <label for="{{ field }}">
+              {% if field == 'title' %}<i class="fa-solid fa-heading" aria-hidden="true"></i>
+              {% elif field == 'description' %}<i class="fa-solid fa-align-left" aria-hidden="true"></i>
+              {% elif field == 'date' %}<i class="fa-regular fa-calendar" aria-hidden="true"></i>
+              {% elif field == 'location' %}<i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              {% elif field == 'category' %}<i class="fa-solid fa-tags" aria-hidden="true"></i>
+              {% elif field == 'url' %}<i class="fa-solid fa-link" aria-hidden="true"></i>
+              {% elif field == 'image' %}<i class="fa-regular fa-image" aria-hidden="true"></i>{% endif %}
+              {{ field_label }}{% if not required %} <span class="optional-label">(optional)</span>{% endif %}
+            </label>
+            {% if field_type == 'textarea' %}
+              <textarea id="{{ field }}" name="{{ field }}" rows="3" maxlength="10000" placeholder="{{ placeholder }}">{{ edit_entry[field] if edit_entry else '' }}</textarea>
+            {% elif field_type == 'file' %}
+              <input id="{{ field }}" name="{{ field }}" type="file" accept=".jpg,.jpeg,.png,.webp,.gif">
+            {% else %}
+              <input id="{{ field }}" name="{{ field }}" type="{{ field_type }}" {% if field == 'title' %}maxlength="200"{% endif %} value="{{ edit_entry[field] if edit_entry else '' }}" placeholder="{{ placeholder }}" {% if field == 'end_date' and edit_entry and edit_entry.start_date %}min="{{ edit_entry.start_date }}"{% endif %} {% if required %}required{% endif %}>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+      {% if edit_entry and edit_entry.image %}
+        <p class="admin-current-image"><i class="fa-regular fa-image" aria-hidden="true"></i> Current image: <a href="{{ url_for('uploaded_file', filename=edit_entry.image) }}" target="_blank" rel="noopener">View image</a></p>
+      {% endif %}
+      <div class="admin-form-actions">
+        <button type="submit"><i class="fa-solid {{ 'fa-floppy-disk' if edit_entry else 'fa-plus' }}" aria-hidden="true"></i> {{ 'Save changes' if edit_entry else 'Add ' ~ label|lower }}</button>
+        {% if edit_entry %}<a class="button-secondary button-link" href="{{ url_for('admin_manage', section=section) }}"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancel</a>{% endif %}
+      </div>
+    </form>
+  </section>
+
+  <section class="admin-panel">
+    <h3><i class="fa-solid fa-list" aria-hidden="true"></i> {{ label }} entries</h3>
+    {% if entries %}
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Title</th><th>Details</th><th>Actions</th></tr></thead>
+          <tbody>
+            {% for entry in entries %}
+              <tr>
+                <td>{{ entry.title }}</td>
+                <td>
+                  {% if section == 'events' and entry.start_date %}
+                    <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ entry.start_date|event_date_range(entry.end_date) }}</span>
+                  {% elif entry.date %}
+                    <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ entry.date }}</span>
+                  {% endif %}
+                  {% if entry.category %}<span class="admin-list-detail"><i class="fa-solid fa-tag" aria-hidden="true"></i> {{ entry.category }}</span>{% endif %}
+                  {% if entry.location %}<span class="admin-list-detail"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ entry.location }}</span>{% endif %}
+                  {% if entry.description %}<span class="admin-list-detail">{{ entry.description|truncate(120) }}</span>{% endif %}
+                </td>
+                <td class="table-actions">
+                  <a class="button-link" href="{{ url_for('admin_manage', section=section, edit=entry.id) }}"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit</a>
+                  <form method="post" onsubmit="return confirm('Delete this entry?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="id" value="{{ entry.id }}">
+                    <button class="button-danger" type="submit"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p>No entries yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  {% if section == 'events' %}
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const fromDate = document.getElementById('start_date');
+        const toDate = document.getElementById('end_date');
+        if (!fromDate || !toDate) return;
+
+        function validateDateRange() {
+          toDate.min = fromDate.value;
+          toDate.setCustomValidity(
+            toDate.value && toDate.value < fromDate.value
+              ? 'The end date must be on or after the start date.'
+              : ''
+          );
+        }
+
+        fromDate.addEventListener('change', validateDateRange);
+        toDate.addEventListener('change', validateDateRange);
+        validateDateRange();
+      });
+    </script>
+  {% endif %}
+{% endblock %}

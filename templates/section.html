@@ -1,0 +1,24 @@
+{% extends "common.html" %}
+
+{% block title %}{{ label }} - Bekele Mulat Enyew{% endblock %}
+
+{% block content %}
+  <h2><i class="{{ icon }}"></i> {{ label }}</h2>
+  {% if entries %}
+    <div class="entry-list">
+      {% for entry in entries %}
+        <article class="entry-card">
+          <h3>{{ entry.title }}</h3>
+          {% if entry.date %}<p class="entry-meta"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ entry.date }}</p>{% endif %}
+          {% if entry.location %}<p class="entry-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ entry.location }}</p>{% endif %}
+          {% if entry.category %}<p class="entry-meta"><i class="fa-solid fa-tag" aria-hidden="true"></i> {{ entry.category }}</p>{% endif %}
+          {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}
+          {% if entry.image %}<img class="entry-image" src="{{ url_for('uploaded_file', filename=entry.image) }}" alt="{{ entry.title }}">{% endif %}
+          {% if entry.url %}<p><a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Read more</a></p>{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>There are no entries to display yet.</p>
+  {% endif %}
+{% endblock %}

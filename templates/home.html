@@ -3,6 +3,27 @@
 {% block title %}Home - Bekele Mulat Enyew{% endblock %}
 
 {% block content %}
-  <h2><i class="fas fa-house-user"></i> Home</h2>
-  <p>Welcome to my dashboard. I'm Bekele Mulat Enyew, BSc, MSc in IT, System Administrator and AI/ML Researcher at University of Gondar.</p>
+  <section class="dashboard-intro">
+    <p class="dashboard-eyebrow"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Welcome to my portfolio</p>
+    <h2>AI | Machine Learning Engineer | Researcher | Full-Stack Developer</h2>
+    <p class="dashboard-lead">
+      I design and build <strong>intelligent, scalable, and impactful digital solutions</strong>
+      that turn complex problems into real-world results.
+    </p>
+    <p>
+      With 7+ years of experience across <strong>AI, Machine Learning, Software Engineering,
+      System Administration, and Data Management</strong>, and BSc &amp; MSc degrees in
+      Information Technology from the <strong>University of Gondar</strong>, I combine
+      research, engineering, and innovation to create solutions for <strong>healthcare,
+      education, migration, and digital transformation</strong>.
+    </p>
+  </section>
+  {% if cv_available %}
+    <div class="cv-actions">
+      <a class="button-link" href="{{ url_for('cv_view') }}" target="_blank" rel="noopener"><i class="fa-solid fa-eye" aria-hidden="true"></i> View my CV</a>
+      <a class="button-link" href="{{ url_for('cv_download') }}"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV (PDF)</a>
+    </div>
+  {% else %}
+    <p>My CV will be available here soon.</p>
+  {% endif %}
 {% endblock %}

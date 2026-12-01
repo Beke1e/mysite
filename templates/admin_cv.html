@@ -1,0 +1,23 @@
+{% extends "common.html" %}
+
+{% block title %}Manage CV - Bekele Mulat Enyew{% endblock %}
+
+{% block content %}
+  <p><a href="{{ url_for('admin_dashboard') }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Admin dashboard</a></p>
+  <section class="admin-panel narrow-panel">
+    <h2><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> CV / Resume</h2>
+    {% if current %}
+      <p>Currently published: <strong>{{ current.value }}</strong></p>
+      <p><a class="button-link" href="{{ url_for('cv_view') }}" target="_blank" rel="noopener"><i class="fa-solid fa-eye" aria-hidden="true"></i> View current CV</a>
+         <a class="button-link" href="{{ url_for('cv_download') }}"><i class="fa-solid fa-download" aria-hidden="true"></i> Download current CV</a></p>
+    {% else %}
+      <p>No CV has been uploaded yet.</p>
+    {% endif %}
+    <form method="post" enctype="multipart/form-data" class="admin-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="cv">Upload a PDF (maximum 8 MB)</label>
+      <input id="cv" type="file" name="cv" accept="application/pdf,.pdf" required>
+      <button type="submit"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> {{ 'Replace CV' if current else 'Upload CV' }}</button>
+    </form>
+  </section>
+{% endblock %}

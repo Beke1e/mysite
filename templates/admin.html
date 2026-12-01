@@ -1,0 +1,26 @@
+{% extends "common.html" %}
+
+{% block title %}Admin dashboard - Bekele Mulat Enyew{% endblock %}
+
+{% block content %}
+  <div class="admin-heading">
+    <h2><i class="fa-solid fa-sliders" aria-hidden="true"></i> Administration dashboard</h2>
+    <form action="{{ url_for('admin_logout') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button-secondary" type="submit"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out</button>
+    </form>
+  </div>
+  <p>Manage portfolio content, events, public profiles, and your CV.</p>
+  <div class="admin-links">
+    {% for section, info in portfolio_sections.items() %}
+      <a class="admin-link-card" href="{{ url_for('admin_manage', section=section) }}">
+        <i class="{{ info[1] }}"></i>
+        <strong>{{ info[0] }}</strong>
+        <span><i class="fa-solid fa-list-check" aria-hidden="true"></i> {{ counts[section] }} entries</span>
+      </a>
+    {% endfor %}
+    <a class="admin-link-card" href="{{ url_for('admin_social') }}"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i><strong>Social profiles</strong><span>Manage footer and network links</span></a>
+    <a class="admin-link-card" href="{{ url_for('admin_cv') }}"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><strong>CV / Resume</strong><span>{{ cv.value if cv else 'No CV uploaded' }}</span></a>
+  </div>
+
+{% endblock %}

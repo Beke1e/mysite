@@ -1,0 +1,43 @@
+{% extends "common.html" %}
+
+{% block title %}Events - Bekele Mulat Enyew{% endblock %}
+
+{% block content %}
+  <h2><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Events &amp; Activities</h2>
+  <h3><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Upcoming events</h3>
+  {% if upcoming %}
+    <div class="event-grid">
+      {% for event in upcoming %}
+        <article class="entry-card event-card">
+          {% if event.image %}<img class="event-image" src="{{ url_for('uploaded_file', filename=event.image) }}" alt="Poster for {{ event.title }}">{% endif %}
+          <h3>{{ event.title }}</h3>
+          {% if event.start_date or event.date %}<p class="entry-meta"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ (event.start_date|event_date_range(event.end_date)) if event.start_date else event.date }}</p>{% endif %}
+          {% if event.location %}<p class="entry-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ event.location }}</p>{% endif %}
+          {% if event.category %}<p><span class="event-category"><i class="fa-solid fa-tag" aria-hidden="true"></i> {{ event.category }}</span></p>{% endif %}
+          {% if event.description %}<p>{{ event.description }}</p>{% endif %}
+          {% if event.url %}<a class="button-link" href="{{ event.url }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Registration / details</a>{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No upcoming events have been added.</p>
+  {% endif %}
+  <h3><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Past events</h3>
+  {% if past %}
+    <div class="event-grid">
+      {% for event in past %}
+        <article class="entry-card event-card">
+          {% if event.image %}<img class="event-image" src="{{ url_for('uploaded_file', filename=event.image) }}" alt="Poster for {{ event.title }}">{% endif %}
+          <h3>{{ event.title }}</h3>
+          {% if event.start_date or event.date %}<p class="entry-meta"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ (event.start_date|event_date_range(event.end_date)) if event.start_date else event.date }}</p>{% endif %}
+          {% if event.location %}<p class="entry-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ event.location }}</p>{% endif %}
+          {% if event.category %}<p><span class="event-category"><i class="fa-solid fa-tag" aria-hidden="true"></i> {{ event.category }}</span></p>{% endif %}
+          {% if event.description %}<p>{{ event.description }}</p>{% endif %}
+          {% if event.url %}<a class="button-link" href="{{ event.url }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Event details</a>{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No past events have been added.</p>
+  {% endif %}
+{% endblock %}

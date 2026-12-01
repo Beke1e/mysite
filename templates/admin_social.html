@@ -1,0 +1,48 @@
+{% extends "common.html" %}
+
+{% block title %}Manage social profiles - Bekele Mulat Enyew{% endblock %}
+
+{% block content %}
+  <p><a href="{{ url_for('admin_dashboard') }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Admin dashboard</a></p>
+  <section class="admin-panel">
+    <h2>{{ 'Edit' if edit_link else 'Add' }} a social or professional profile</h2>
+    <form method="post" class="admin-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="{{ 'update' if edit_link else 'create' }}">
+      {% if edit_link %}<input type="hidden" name="id" value="{{ edit_link.id }}">{% endif %}
+      <label for="name"><i class="fa-solid fa-signature" aria-hidden="true"></i> Name</label>
+      <input id="name" name="name" maxlength="80" value="{{ edit_link.name if edit_link else '' }}" required>
+      <label for="url"><i class="fa-solid fa-link" aria-hidden="true"></i> Profile URL</label>
+      <input id="url" name="url" type="url" value="{{ edit_link.url if edit_link else '' }}" placeholder="https://" required>
+      <label for="icon"><i class="fa-solid fa-icons" aria-hidden="true"></i> Font Awesome 6 icon classes</label>
+      <input id="icon" name="icon" value="{{ edit_link.icon if edit_link else 'fa-solid fa-globe' }}" placeholder="fa-brands fa-linkedin-in" required>
+      <button type="submit"><i class="fa-solid {{ 'fa-floppy-disk' if edit_link else 'fa-plus' }}" aria-hidden="true"></i> {{ 'Save changes' if edit_link else 'Add profile' }}</button>
+      {% if edit_link %}<a class="button-secondary button-link" href="{{ url_for('admin_social') }}"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancel</a>{% endif %}
+    </form>
+  </section>
+  <section class="admin-panel">
+    <h3><i class="fa-solid fa-address-card" aria-hidden="true"></i> Current profiles</h3>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Profile</th><th>URL</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for link in links %}
+            <tr>
+              <td><i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.name }}</td>
+              <td><a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.url }}</a></td>
+              <td class="table-actions">
+                <a class="button-link" href="{{ url_for('admin_social', edit=link.id) }}"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit</a>
+                <form method="post" onsubmit="return confirm('Delete this profile?');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="action" value="delete">
+                  <input type="hidden" name="id" value="{{ link.id }}">
+                  <button class="button-danger" type="submit"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

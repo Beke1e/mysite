@@ -73,4 +73,3 @@ This project is licensed under the MIT License.
 
 Email: [bekemuler3@gmail.com](mailto:bekemuler3@gmail.com)
 Website: [https://be1e.pythonanywhere.com/home](https://be1e.pythonanywhere.com/home)
-
